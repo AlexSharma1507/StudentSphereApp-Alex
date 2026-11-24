@@ -17,7 +17,19 @@ public class ViewAssignment extends javax.swing.JFrame {
      */
     public ViewAssignment() {
         initComponents();
+        // shows everything in list as soon as the screen opens
+        showAssignments(AssignmentMenu.tracker.getAll());
     }
+    
+    // fills the table with whichever list is given
+private void showAssignments(java.util.ArrayList<Coursework> list) {
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) tblAssignments.getModel();
+    model.setRowCount(0); // clears the old rows first
+    for (Coursework item : list) {
+        model.addRow(new Object[]{item.getTitle(), item.getModule(), item.getDueDate(), item.getStatus()});
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -65,6 +77,11 @@ public class ViewAssignment extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblAssignments);
 
         btnDelete.setText("Delete Selected");
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
 
         btnBack.setText("Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -121,13 +138,35 @@ public class ViewAssignment extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+    // searches by title or module, an empty box shows everything
+    String word = txtSearch.getText().trim();
+    showAssignments(AssignmentMenu.tracker.search(word));
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         new AssignmentMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    // finds out which row the user clicked on
+    int row = tblAssignments.getSelectedRow();
+
+    if (row == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Click on an assignment in the table first.");
+    } else {
+        // title is in the first column of the selected row
+        String title = tblAssignments.getValueAt(row, 0).toString();
+
+        int answer = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Delete " + title + "?", "Confirm delete", javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (answer == javax.swing.JOptionPane.YES_OPTION) {
+            AssignmentMenu.tracker.delete(title);
+            showAssignments(AssignmentMenu.tracker.getAll()); // refresh the table
+        }
+    }
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
      * @param args the command line arguments

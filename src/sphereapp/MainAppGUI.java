@@ -5,13 +5,12 @@
  */
 package sphereapp;
 
-import studyplanner.StudyPlannerMenu;
 import assignmentmanager.AssignmentMenu;
-import learninggoals.LearningGoalsMenu;
+
 
 /**
  *
- * @author Alex
+ * @author Alex Sharma
  */
 public class MainAppGUI extends javax.swing.JFrame {
 
@@ -32,9 +31,7 @@ public class MainAppGUI extends javax.swing.JFrame {
     private void initComponents() {
 
         btnAssignments = new javax.swing.JButton();
-        btnGoals = new javax.swing.JButton();
         btnExit = new javax.swing.JButton();
-        btnPlanner = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -46,24 +43,10 @@ public class MainAppGUI extends javax.swing.JFrame {
             }
         });
 
-        btnGoals.setText("Learning Goals");
-        btnGoals.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnGoalsActionPerformed(evt);
-            }
-        });
-
         btnExit.setText("Exit");
         btnExit.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnExitActionPerformed(evt);
-            }
-        });
-
-        btnPlanner.setText("Study Planner");
-        btnPlanner.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPlannerActionPerformed(evt);
             }
         });
 
@@ -81,10 +64,7 @@ public class MainAppGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(54, 54, 54)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnPlanner)
-                            .addComponent(btnAssignments)
-                            .addComponent(btnGoals)))
+                        .addComponent(btnAssignments))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(168, 168, 168)
                         .addComponent(jLabel2)))
@@ -97,11 +77,7 @@ public class MainAppGUI extends javax.swing.JFrame {
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(31, 31, 31)
                 .addComponent(btnAssignments)
-                .addGap(18, 18, 18)
-                .addComponent(btnPlanner)
-                .addGap(18, 18, 18)
-                .addComponent(btnGoals)
-                .addGap(26, 26, 26)
+                .addGap(108, 108, 108)
                 .addComponent(btnExit)
                 .addContainerGap(56, Short.MAX_VALUE))
         );
@@ -109,21 +85,10 @@ public class MainAppGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnGoalsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGoalsActionPerformed
-        new LearningGoalsMenu().setVisible(true);
-        this.dispose();
-        
-    }//GEN-LAST:event_btnGoalsActionPerformed
-
     private void btnAssignmentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAssignmentsActionPerformed
         new AssignmentMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnAssignmentsActionPerformed
-
-    private void btnPlannerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlannerActionPerformed
-        new StudyPlannerMenu().setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_btnPlannerActionPerformed
 
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
         System.exit(0);
@@ -169,8 +134,6 @@ public class MainAppGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAssignments;
     private javax.swing.JButton btnExit;
-    private javax.swing.JButton btnGoals;
-    private javax.swing.JButton btnPlanner;
     private javax.swing.JLabel jLabel2;
     // End of variables declaration//GEN-END:variables
 }

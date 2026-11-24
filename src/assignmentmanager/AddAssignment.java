@@ -149,7 +149,27 @@ public class AddAssignment extends javax.swing.JFrame {
     }//GEN-LAST:event_txtModuleActionPerformed
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        // TODO add your handling code here:
+            // this gets whatever the user types in the box
+    String assignmentTitle = txtTitle.getText().trim();
+    String moduleName = txtModule.getText().trim();
+    String date = txtDueDate.getText().trim();
+    String chosenStatus = cmbStatus.getSelectedItem().toString();
+
+    // it doesn't save if any of the boxes are left empty
+    if (assignmentTitle.isEmpty() || moduleName.isEmpty() || date.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all the boxes before saving.");
+    } else {
+        // making a new Coursework object and putting it in the shared list
+        Coursework newItem = new Coursework(assignmentTitle, moduleName, date, chosenStatus);
+        AssignmentMenu.tracker.add(newItem);
+        javax.swing.JOptionPane.showMessageDialog(this, "Assignment saved!");
+
+        // emptyng the boxes so another assignment can be added
+        txtTitle.setText("");
+        txtModule.setText("");
+        txtDueDate.setText("");
+        cmbStatus.setSelectedIndex(0);
+    }
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

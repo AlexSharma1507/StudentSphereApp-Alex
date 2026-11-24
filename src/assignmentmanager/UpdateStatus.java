@@ -17,8 +17,15 @@ public class UpdateStatus extends javax.swing.JFrame {
      */
     public UpdateStatus() {
         initComponents();
+        fillAssignmentBox();
     }
-
+// puts the title of every saved assignment into the first drop down
+private void fillAssignmentBox() {
+    cmbAssignment.removeAllItems(); // clears the "Select an assignment" placeholder
+    for (Coursework item : AssignmentMenu.tracker.getAll()) {
+        cmbAssignment.addItem(item.getTitle());
+    }
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -50,6 +57,11 @@ public class UpdateStatus extends javax.swing.JFrame {
         cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Not Started", "In Progress", "Submitted" }));
 
         btnUpdate.setText("Update Status");
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateActionPerformed(evt);
+            }
+        });
 
         btnBack.setText("Back");
         btnBack.addActionListener(new java.awt.event.ActionListener() {
@@ -110,6 +122,17 @@ public class UpdateStatus extends javax.swing.JFrame {
         new AssignmentMenu().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+    if (cmbAssignment.getSelectedItem() == null) {
+        javax.swing.JOptionPane.showMessageDialog(this, "There are no assignments to update yet.");
+    } else {
+        String title = cmbAssignment.getSelectedItem().toString();
+        String newStatus = cmbStatus.getSelectedItem().toString();
+        AssignmentMenu.tracker.updateStatus(title, newStatus);
+        javax.swing.JOptionPane.showMessageDialog(this, "Status updated!");
+    }
+    }//GEN-LAST:event_btnUpdateActionPerformed
 
     /**
      * @param args the command line arguments

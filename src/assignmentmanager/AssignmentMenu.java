@@ -12,7 +12,9 @@ import sphereapp.MainAppGUI;
  * @author Alex Sharma
  */
 public class AssignmentMenu extends javax.swing.JFrame {
-
+    
+    public static DeadlineTracker tracker = new DeadlineTracker();
+    
     /**
      * Creates new form swingTwo
      */
