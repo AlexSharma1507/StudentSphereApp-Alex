@@ -5,8 +5,6 @@
  */
 package assignmentmanager;
 
-import sphereapp.MainAppGUI;
-
 /**
  *
  * @author Alex Sharma
@@ -111,7 +109,6 @@ public class AssignmentMenu extends javax.swing.JFrame {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
     // open the dashboard and close this menu
-    new MainAppGUI().setVisible(true);
     this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 

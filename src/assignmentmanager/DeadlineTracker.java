@@ -16,10 +16,12 @@ public class DeadlineTracker {
     
     public DeadlineTracker() {
         items = new ArrayList<>();
+        loadFromFile();
     }
     // ADD: It puts a new Item in the list
     public void add(Coursework c) {
         items.add(c);
+        saveToFile();
     }
     //Display: This gives back the whole list
     public ArrayList<Coursework> getAll() {
@@ -46,6 +48,7 @@ public class DeadlineTracker {
        for (int i = 0; i< items.size(); i++) {
            if (items.get(i).getTitle().equalsIgnoreCase(title)) {
                items.remove(i);
+               saveToFile();
                return true;
                
            }
@@ -57,10 +60,44 @@ public class DeadlineTracker {
        for (Coursework c: items) {
            if (c.getTitle().equalsIgnoreCase(title)) {
                c.setStatus(newStatus);
+               saveToFile();
                return true;
            }
        }
        return false;
    }
+   // thius writes every assignment to assignments.txt, one in every line
+public void saveToFile() {
+    try {
+        java.io.PrintWriter writer = new java.io.PrintWriter(new java.io.FileWriter("assignments.txt"));
+        for (Coursework c : items) {
+            writer.println(c.getTitle() + ";" + c.getModule() + ";" + c.getDueDate() + ";" + c.getStatus());
+        }
+        writer.close();
+    } catch (java.io.IOException e) {
+        System.out.println("Couldn't save: " + e.getMessage());
+    }
+}
+
+// this reads assignments.txt and puts everything back in list
+public void loadFromFile() {
+    java.io.File file = new java.io.File("assignments.txt");
+    if (!file.exists()) {
+        return; // nothing saved yet
+    }
+    try {
+        java.util.Scanner reader = new java.util.Scanner(file);
+        while (reader.hasNextLine()) {
+            String line = reader.nextLine();
+            if (!line.trim().isEmpty()) {
+                String[] parts = line.split(";");
+                items.add(new Coursework(parts[0], parts[1], parts[2], parts[3]));
+            }
+        }
+        reader.close();
+    } catch (java.io.FileNotFoundException e) {
+        System.out.println("Could not find the file: " + e.getMessage());
+    }
+}
 }
 

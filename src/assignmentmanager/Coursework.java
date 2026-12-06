@@ -9,7 +9,7 @@ package assignmentmanager;
  * A piece of coursework with a title, module, due date and status.
  * @author Alex Sharma
  */
-public class Coursework {
+public class Coursework implements Displayable {
     protected String title;
     protected String module;
     protected String dueDate;
